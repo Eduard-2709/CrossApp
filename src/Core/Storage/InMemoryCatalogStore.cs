@@ -40,6 +40,48 @@
 
 
 
+// using System.Collections.Concurrent;
+// using Core.Abstractions;
+// using Core.Domain;
+
+// namespace Core.Storage;
+
+// public sealed class InMemoryCatalogStore : ICatalogStore
+// {
+//     // Використовуємо ConcurrentDictionary для потокобезпеки (бо реєструємо як Singleton)
+//     private readonly ConcurrentDictionary<string, Product> _items = new(StringComparer.OrdinalIgnoreCase);
+
+//     public IReadOnlyList<Product> List() => _items.Values.ToList();
+
+//     public Product? GetById(string id) => _items.GetValueOrDefault(id);
+
+//     public void Add(Product item)
+//     {
+//         ArgumentNullException.ThrowIfNull(item);
+        
+//         // TryAdd повертає false, якщо такий ключ уже є
+//         if (!_items.TryAdd(item.Id, item))
+//             throw new InvalidOperationException($"Запис з id={item.Id} уже існує.");
+//     }
+
+//     public void Update(Product item)
+//     {
+//         ArgumentNullException.ThrowIfNull(item);
+//         _items[item.Id] = item;
+//     }
+
+//     public bool Remove(string id)
+//     {
+//         // TryRemove повертає true, якщо елемент було успішно видалено
+//         return _items.TryRemove(id, out _);
+//     }
+// }
+
+
+
+
+
+
 using System.Collections.Concurrent;
 using Core.Abstractions;
 using Core.Domain;
@@ -48,8 +90,21 @@ namespace Core.Storage;
 
 public sealed class InMemoryCatalogStore : ICatalogStore
 {
-    // Використовуємо ConcurrentDictionary для потокобезпеки (бо реєструємо як Singleton)
     private readonly ConcurrentDictionary<string, Product> _items = new(StringComparer.OrdinalIgnoreCase);
+
+    // >>> ДОДАЙТЕ ЦЕЙ КОНСТРУКТОР ДЛЯ CLI <<<
+    public InMemoryCatalogStore(IEnumerable<Product> initialItems)
+    {
+        foreach (var item in initialItems)
+        {
+            _items.TryAdd(item.Id, item);
+        }
+    }
+
+    // >>> А ЦЕЙ ЗАЛИШТЕ ДЛЯ API (він створює порожнє сховище) <<<
+    public InMemoryCatalogStore() 
+    {
+    }
 
     public IReadOnlyList<Product> List() => _items.Values.ToList();
 
@@ -58,8 +113,6 @@ public sealed class InMemoryCatalogStore : ICatalogStore
     public void Add(Product item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        
-        // TryAdd повертає false, якщо такий ключ уже є
         if (!_items.TryAdd(item.Id, item))
             throw new InvalidOperationException($"Запис з id={item.Id} уже існує.");
     }
@@ -72,7 +125,6 @@ public sealed class InMemoryCatalogStore : ICatalogStore
 
     public bool Remove(string id)
     {
-        // TryRemove повертає true, якщо елемент було успішно видалено
         return _items.TryRemove(id, out _);
     }
 }

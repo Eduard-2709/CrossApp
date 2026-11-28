@@ -486,3 +486,7 @@ $RECYCLE.BIN/
 data/
 *.tmp
 **/secrets.json
+
+*.db
+*.db-shm
+*.db-wal

@@ -137,3 +137,9 @@ dotnet run --project src/Cli -- --file report-top
 ## Запуск
 dotnet run --project src/Api --urls http://localhost:5080
 http://localhost:5080/scalar/v1
+http://localhost:5080/openapi/v1.json - json-документ
+
+# Лабораторна робота № 11
+
+## Запуск
+dotnet run --project src/Api --urls http://localhost:5080 - Запуск API
