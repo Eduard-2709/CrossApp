@@ -1,0 +1,108 @@
+@page "/products/new"
+@page "/products/{Id}"
+@rendermode InteractiveServer
+@inject ProductsApiClient Api
+@inject NavigationManager Nav
+
+<h1>@(string.IsNullOrEmpty(Id) ? "Створити товар" : "Редагувати товар")</h1>
+
+@if (errorMessage is not null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<EditForm Model="model" OnValidSubmit="SaveAsync">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label">Артикул</label>
+        <InputText @bind-Value="model.Sku" class="form-control" />
+        <ValidationMessage For="() => model.Sku" />
+        @if (serverErrors.TryGetValue(nameof(model.Sku), out var skuErrors))
+        {
+            @foreach (var err in skuErrors) { <div class="text-danger">@err</div> }
+        }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Назва</label>
+        <InputText @bind-Value="model.Name" class="form-control" />
+        <ValidationMessage For="() => model.Name" />
+        @if (serverErrors.TryGetValue(nameof(model.Name), out var nameErrors))
+        {
+            @foreach (var err in nameErrors) { <div class="text-danger">@err</div> }
+        }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Одиниця</label>
+        <InputText @bind-Value="model.Unit" class="form-control" />
+        <ValidationMessage For="() => model.Unit" />
+        @if (serverErrors.TryGetValue(nameof(model.Unit), out var unitErrors))
+        {
+            @foreach (var err in unitErrors) { <div class="text-danger">@err</div> }
+        }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Кількість</label>
+        <InputNumber @bind-Value="model.Quantity" class="form-control" />
+        <ValidationMessage For="() => model.Quantity" />
+        @if (serverErrors.TryGetValue(nameof(model.Quantity), out var qtyErrors))
+        {
+            @foreach (var err in qtyErrors) { <div class="text-danger">@err</div> }
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+</EditForm>
+
+@code {
+    [Parameter] public string? Id { get; set; }
+
+    private ProductModel model = new();
+    private string? errorMessage;
+    private Dictionary<string, string[]> serverErrors = new();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!string.IsNullOrEmpty(Id))
+        {
+            var existing = await Api.FindAsync(Id);
+            if (existing is null)
+            {
+                errorMessage = "Запис не знайдено (можливо, він видалений).";
+                model = new ProductModel();
+            }
+            else
+            {
+                model = existing;
+            }
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        errorMessage = null;
+        serverErrors.Clear();
+
+        ApiResult result;
+        if (string.IsNullOrEmpty(Id))
+            result = await Api.CreateAsync(model);
+        else
+            result = await Api.UpdateAsync(model);
+
+        if (result.Ok)
+        {
+            Nav.NavigateTo("/products");
+        }
+        else
+        {
+            errorMessage = result.Message;
+            if (result.Errors is not null)
+            {
+                serverErrors = result.Errors;
+            }
+        }
+    }
+}

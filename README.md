@@ -143,3 +143,10 @@ http://localhost:5080/openapi/v1.json - json-документ
 
 ## Запуск
 dotnet run --project src/Api --urls http://localhost:5080 - Запуск API
+dotnet ef database update --project src/Infrastructure --startup-project src/Api - Робота міграцій у терміналі
+
+# Лабораторна робота № 12
+
+## Запуск
+dotnet run --project src/Api --urls http://localhost:5080 - Запуск API
+dotnet run --project src/Web --urls http://localhost:5090 - Запуск Web-клієнта
