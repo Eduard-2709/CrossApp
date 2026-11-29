@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      # "порт на хості : порт у контейнері"
+      - "8080:8080"
+    environment:
+      # Ці змінні перекривають appsettings.json (Крок 6)
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      # Використовуємо подвійне підкреслення замість двокрапки
+      - ConnectionStrings__AppDb=Data Source=/app/data/app.db
+    volumes:
+      # Прив'язуємо локальну папку ./data до папки в контейнері
+      - ./data:/app/data
+    restart: unless-stopped
