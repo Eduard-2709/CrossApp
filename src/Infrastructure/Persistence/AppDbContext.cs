@@ -15,7 +15,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         product.Property(p => p.Sku).IsRequired().HasMaxLength(32);
         product.Property(p => p.Name).IsRequired().HasMaxLength(200);
         product.Property(p => p.Unit).IsRequired().HasMaxLength(20);
-        
+
         // Унікальний Sku (Завдання 3)
         product.HasIndex(p => p.Sku).IsUnique();
 

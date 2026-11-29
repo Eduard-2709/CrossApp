@@ -38,22 +38,22 @@ public static class ReportService
     public static (int Items, int Total, double Average, int Max) Totals(IEnumerable<Product> source)
     {
         var list = source.ToList();
-        
+
         // Якщо список порожній, Average і Max викинуть виняток, тому обробляємо вручну
         return list.Count == 0
             ? (0, 0, 0d, 0)
-            : (list.Count, 
-               list.Sum(p => p.Quantity), 
-               list.Average(p => p.Quantity), 
+            : (list.Count,
+               list.Sum(p => p.Quantity),
+               list.Average(p => p.Quantity),
                list.Max(p => p.Quantity));
     }
 
-    
+
     // ==========================================================
     // ДОДАТКОВЕ ЗАВДАННЯ 1: Join
     // ==========================================================
     public static IReadOnlyList<string> JoinMovements(
-        IEnumerable<Product> products, 
+        IEnumerable<Product> products,
         IEnumerable<MovementDto> movements)
     {
         // З'єднуємо товари та переміщення за SKU
@@ -65,13 +65,13 @@ public static class ReportService
     }
 }
 
-    // // ==========================================================
-    // // ДОДАТКОВЕ ЗАВДАННЯ 2: Власний метод-розширення
-    // // ==========================================================
-    // public static IEnumerable<T> TopBy<T>(
-    //     this IEnumerable<T> source, 
-    //     Func<T, int> selector, 
-    //     int n) =>
-    //     source
-    //         .OrderByDescending(selector)
-    //         .Take(n);
+// // ==========================================================
+// // ДОДАТКОВЕ ЗАВДАННЯ 2: Власний метод-розширення
+// // ==========================================================
+// public static IEnumerable<T> TopBy<T>(
+//     this IEnumerable<T> source, 
+//     Func<T, int> selector, 
+//     int n) =>
+//     source
+//         .OrderByDescending(selector)
+//         .Take(n);

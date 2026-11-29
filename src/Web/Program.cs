@@ -10,10 +10,10 @@ builder.Services.AddRazorComponents()
 // =========================================================================
 // >>> Lab12, Завдання 2 та 3: Отримання базової адреси з конфігурації та реєстрація HttpClient
 // =========================================================================
-var apiBaseUrl = builder.Configuration["Api:BaseUrl"] 
+var apiBaseUrl = builder.Configuration["Api:BaseUrl"]
     ?? throw new InvalidOperationException("Не задано Api:BaseUrl у конфігурації (appsettings.json).");
 
-builder.Services.AddHttpClient<ProductsApiClient>(client => 
+builder.Services.AddHttpClient<ProductsApiClient>(client =>
 {
     client.BaseAddress = new Uri(apiBaseUrl);
 });

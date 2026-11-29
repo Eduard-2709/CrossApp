@@ -142,6 +142,7 @@ http://localhost:5080/openapi/v1.json - json-документ
 # Лабораторна робота № 11
 
 ## Запуск
+dotnet list src/Core package - У Core немає пакетів EntityFrameworkCore, лише стандартні бібліотеки
 dotnet run --project src/Api --urls http://localhost:5080 - Запуск API
 dotnet ef database update --project src/Infrastructure --startup-project src/Api - Робота міграцій у терміналі
 

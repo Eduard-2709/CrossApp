@@ -1,7 +1,5 @@
-using Core;
 using Core.Services;
 using Core.Storage;
-using Xunit;
 
 namespace Core.Tests;
 
@@ -14,7 +12,7 @@ public class ImportTests
         await cts.CancelAsync();
 
         var service = new CatalogService(new InMemoryCatalogStore());
-        
+
         // ВИПРАВЛЕНО: Створюємо тимчасовий файл, щоб FileStream міг його відкрити
         var tempFile = Path.GetTempFileName();
         await File.WriteAllTextAsync(tempFile, "[]");
@@ -29,16 +27,16 @@ public class ImportTests
             if (File.Exists(tempFile)) File.Delete(tempFile);
         }
     }
-    
+
     [Fact]
     public async Task ImportAsync_WithInvalidFile_ThrowsDomainException()
     {
         var tempFile = Path.GetTempFileName();
         // Записуємо зіпсований JSON (порожній ID)
         await File.WriteAllTextAsync(tempFile, "[{\"Id\":\"\", \"Sku\":\"S\", \"Name\":\"Test\", \"Unit\":\"шт\", \"Quantity\":10}]");
-        
+
         var service = new CatalogService(new InMemoryCatalogStore());
-        
+
         try
         {
             await Assert.ThrowsAsync<DomainException>(

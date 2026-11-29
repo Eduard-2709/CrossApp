@@ -23,7 +23,7 @@
 //     {
 //         var product = _store.GetById(id) 
 //             ?? throw new InvalidOperationException($"Немає запису з id={id}.");
-        
+
 //         product.RegisterArrival(quantity); // Інваріант перевіряється в сутності!
 //         _store.Update(product);
 //     }
@@ -32,7 +32,7 @@
 //     {
 //         var product = _store.GetById(id) 
 //             ?? throw new InvalidOperationException($"Немає запису з id={id}.");
-        
+
 //         product.Issue(quantity); // Інваріант перевіряється в сутності!
 //         _store.Update(product);
 //     }
@@ -70,20 +70,20 @@ public sealed class CatalogService(ICatalogStore store)
     {
         var product = Product.Create(Guid.NewGuid().ToString("N")[..8], sku, name, unit, quantity);
         _store.Add(product);
-        
+
         // Зміна успішна — піднімаємо подію
-        OnChanged(product, CatalogChangeKind.Added, quantity); 
+        OnChanged(product, CatalogChangeKind.Added, quantity);
         return product;
     }
 
     public void Receive(string id, int quantity)
     {
         var product = _store.GetById(id) ?? throw new InvalidOperationException($"Немає запису з id={id}.");
-        
+
         product.RegisterArrival(quantity); // Якщо інваріант впаде, полетить виняток, і код нижче не виконається!
-        
+
         _store.Update(product);
-        
+
         // Зміна успішна — піднімаємо подію
         OnChanged(product, CatalogChangeKind.Received, quantity);
     }
@@ -91,11 +91,11 @@ public sealed class CatalogService(ICatalogStore store)
     public void Issue(string id, int quantity)
     {
         var product = _store.GetById(id) ?? throw new InvalidOperationException($"Немає запису з id={id}.");
-        
+
         product.Issue(quantity); // Перевірка інваріанту
-        
+
         _store.Update(product);
-        
+
         OnChanged(product, CatalogChangeKind.Issued, -quantity); // Delta від'ємна
     }
 
@@ -115,7 +115,7 @@ public sealed class CatalogService(ICatalogStore store)
         var added = 0;
 
         foreach (var item in items)
-            {
+        {
             ct.ThrowIfCancellationRequested();
 
             // Ідемпотентність: пропускаємо, якщо такий товар вже є
@@ -124,7 +124,7 @@ public sealed class CatalogService(ICatalogStore store)
             _store.Add(item);
             OnChanged(item, CatalogChangeKind.Added, item.Quantity); // Подія з лаби 6
             added++;
-            }
+        }
 
         return added;
     }
