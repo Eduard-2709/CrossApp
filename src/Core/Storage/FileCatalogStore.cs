@@ -19,7 +19,7 @@
 //     private void EnsureLoaded()
 //     {
 //         if (_loaded) return;
-        
+
 //         if (File.Exists(_path))
 //         {
 //             var dtos = JsonSerializer.Deserialize<List<ProductDto>>(File.ReadAllText(_path)) ?? [];
@@ -57,7 +57,7 @@
 //         EnsureLoaded();
 //         if (_cache.ContainsKey(item.Id))
 //             throw new InvalidOperationException($"Запис з id={item.Id} уже існує.");
-        
+
 //         _cache.Add(item.Id, item);
 //         Flush();
 //     }

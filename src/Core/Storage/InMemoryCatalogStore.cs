@@ -27,7 +27,7 @@
 //         ArgumentNullException.ThrowIfNull(item);
 //         if (_items.ContainsKey(item.Id))
 //             throw new InvalidOperationException($"Запис з id={item.Id} уже існує.");
-        
+
 //         _items.Add(item.Id, item);
 //     }
 
@@ -58,7 +58,7 @@
 //     public void Add(Product item)
 //     {
 //         ArgumentNullException.ThrowIfNull(item);
-        
+
 //         // TryAdd повертає false, якщо такий ключ уже є
 //         if (!_items.TryAdd(item.Id, item))
 //             throw new InvalidOperationException($"Запис з id={item.Id} уже існує.");
@@ -102,7 +102,7 @@ public sealed class InMemoryCatalogStore : ICatalogStore
     }
 
     // >>> А ЦЕЙ ЗАЛИШТЕ ДЛЯ API (він створює порожнє сховище) <<<
-    public InMemoryCatalogStore() 
+    public InMemoryCatalogStore()
     {
     }
 

@@ -4,8 +4,8 @@ namespace Core.Reports;
 /// DTO для рядка звіту (незалежний від доменної сутності Product).
 /// </summary>
 public sealed record StockLine(
-    string Sku, 
-    string Name, 
-    int Quantity, 
+    string Sku,
+    string Name,
+    int Quantity,
     string Unit
 );

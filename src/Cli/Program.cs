@@ -1,9 +1,7 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Core;
 using Core.Abstractions;
 using Core.Configuration;
-using Core.Domain;
-using Core.Reports;
 using Core.Services;
 using Core.Storage;
 using Microsoft.Extensions.Configuration;
@@ -50,4 +48,4 @@ Console.WriteLine(apiKey is null
 var items = service.All();
 
 // 4. Визначаємо команду (ігноруємо прапорці типу --file та ключі конфігурації --Key=Value)
-var command = args.FirstOrDefault(a => !a.StartsWith("--") && !a.Contains('=')) ?? "report-top";
+var command = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal)) ?? "report-top";
